@@ -1,5 +1,3 @@
-# Folioleaf
-
 <div align="center">
     <img src="images/folioleaf-banner.svg" alt="Folioleaf — Less noise. More substance." width="100%">
 

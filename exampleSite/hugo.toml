@@ -44,3 +44,15 @@ url = "https://www.linkedin.com/"
 #     name = "Plain text link"
 #     icon = "none"
 #     url = "https://example.org/"
+#
+[[params.skillGroups]]
+name = "Languages"
+items = ["Go", "JavaScript"]
+
+[[params.skillGroups]]
+name = "Databases"
+items = ["SQL"]
+
+[[params.skillGroups]]
+name = "Tools"
+items = ["Git"]

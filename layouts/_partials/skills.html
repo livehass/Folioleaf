@@ -1,0 +1,23 @@
+{{ $skills := site.Params.skills }}
+{{ $groupSkills := slice }}
+
+{{ range site.Params.skillgroups }}
+    {{ if and .name .items }}
+        {{ range .items }}
+            {{ $groupSkills = $groupSkills | append . }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+
+{{ with $groupSkills }}
+    {{ $skills = . }}
+{{ end }}
+
+{{ with $skills }}
+    <section class="section" id="skills">
+        <div class="section-heading">
+            <h2>{{ i18n "skills" }}</h2>
+        </div>
+        <p class="skills">{{ delimit . " · " }}</p>
+    </section>
+{{ end }}

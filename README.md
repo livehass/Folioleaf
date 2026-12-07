@@ -95,7 +95,8 @@ Set the following values in your site's `[params]` table. See `exampleSite/hugo.
 | `location` | Optional location. |
 | `avatar` | Optional image path, relative to `static/`, or an image URL. |
 | `avatarAlt` | Alternative text for the avatar. |
-| `skills` | List of technical skills. |
+| `skills` | List of technical skills displayed horizontally. |
+| `skillGroups` | Optional grouped input; valid groups are flattened into the horizontal skills list and take precedence over `skills`. |
 | `projectLimit` | Maximum number of homepage projects; `0` or omitted shows all. |
 | `description` | Default metadata description. |
 | `showThemeToggle` | Show the manual color scheme toggle (default: `true`). |
@@ -147,6 +148,28 @@ The example URLs are placeholders; replace them with actual project URLs or omit
 Set `projectLimit = 3` under `[params]` to show only the first three projects on the homepage. A `View all` link appears when more projects are available. Omit this setting or use `0` to show all projects. The example site uses `2` to demonstrate the archive. The projects archive lists all published projects regardless of the limit. The homepage section is hidden if there are no published projects.
 
 Optionally create `content/projects/_index.md` to customize the archive title and introduction.
+
+### Technical skills
+
+For a compact horizontal skills list, set `skills` under your existing `[params]` table:
+
+```toml
+skills = ["Go", "JavaScript", "SQL", "Git"]
+```
+
+If you prefer organizing your configuration into groups, add one or more `[[params.skillGroups]]` tables at the end of your site configuration:
+
+```toml
+[[params.skillGroups]]
+    name = "Languages"
+    items = ["Go", "JavaScript"]
+
+[[params.skillGroups]]
+    name = "Data and tools"
+    items = ["SQL", "Git"]
+```
+
+Skills are always displayed as a horizontal, dot-separated list that wraps naturally on narrow screens. Valid groups (with a non-empty name and items list) are flattened in configuration order, without displaying category headings. If no valid groups exist, the `skills` list is used. Remove both settings to hide the skills section. No JavaScript or external icon library is required.
 
 ### Appearance
 

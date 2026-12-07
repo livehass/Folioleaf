@@ -3,11 +3,9 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
-        {{ with .Description | default site.Params.description }}
-            <meta name="description" content="{{ . }}">
+        {{ block "metadata" . }}
+            {{ partial "seo.html" . }}
         {{ end }}
-        <link rel="canonical" href="{{ .Permalink }}">
         {{ if site.Params.showThemeToggle }}
             {{ $js := resources.Get "js/theme.js" | minify | fingerprint }}
             <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

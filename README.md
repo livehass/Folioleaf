@@ -1,17 +1,20 @@
-<div align="center">
-    <img src="images/folioleaf-banner.svg" alt="Folioleaf — Less noise. More substance." width="100%">
-    <p>
-        <a href="https://github.com/livehass/Folioleaf/actions/workflows/ci.yml">
-            <img src="https://github.com/livehass/Folioleaf/actions/workflows/ci.yml/badge.svg" alt="Hugo CI">
-        </a>
-    </p>
-    <p>A quiet, paper-inspired Hugo theme for minimal personal portfolios.</p>
-    <p>
-        <a href="https://gohugo.io/">Hugo</a> ·
-        <a href="https://github.com/livehass/Folioleaf/issues">Issues</a> ·
-        <a href="https://github.com/livehass/Folioleaf/releases">Releases</a>
-    </p>
-</div>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/livehass/Folioleaf/main/images/folioleaf-banner.svg"
+     alt="Folioleaf — Less noise. More substance."
+     width="60%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/livehass/Folioleaf/actions/workflows/ci.yml"><img src="https://github.com/livehass/Folioleaf/actions/workflows/ci.yml/badge.svg" alt="Hugo CI"></a>
+</p>
+
+<p align="center">A quiet, paper-inspired Hugo theme for minimal personal portfolios.</p>
+
+<p align="center">
+  <a href="https://gohugo.io/">Hugo</a> ·
+  <a href="https://github.com/livehass/Folioleaf/issues">Issues</a> ·
+  <a href="https://github.com/livehass/Folioleaf/releases">Releases</a>
+</p>
 
 Built with semantic HTML, CSS, Go templates, and a small optional JavaScript theme toggle.
 

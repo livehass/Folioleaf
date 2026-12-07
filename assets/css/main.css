@@ -143,6 +143,16 @@ button:focus-visible {
     background: var(--hover);
 }
 
+/* Display the icon for the next available color scheme. */
+.mode .mode-sun,
+.mode[aria-pressed="true"] .mode-moon {
+    display: none;
+}
+
+.mode[aria-pressed="true"] .mode-sun {
+    display: block;
+}
+
 .mode svg,
 .social svg {
     width: 17px;

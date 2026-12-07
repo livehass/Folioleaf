@@ -8,12 +8,12 @@
             <meta name="description" content="{{ . }}">
         {{ end }}
         <link rel="canonical" href="{{ .Permalink }}">
-        {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
-        <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
         {{ if site.Params.showThemeToggle }}
             {{ $js := resources.Get "js/theme.js" | minify | fingerprint }}
             <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
         {{ end }}
+        {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+        <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
     </head>
     <body>
         <a class="skip" href="#main">{{ i18n "skip" }}</a>
@@ -30,8 +30,12 @@
                     {{ end }}
                     {{ if site.Params.showThemeToggle }}
                         <button type="button" class="mode" data-toggle-theme hidden aria-label="{{ i18n "toggleTheme" }}" aria-pressed="false">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <svg class="mode-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                 <path d="M20.8 14.2A9 9 0 0 1 9.8 3.2 9 9 0 1 0 20.8 14.2Z"/>
+                            </svg>
+                            <svg class="mode-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <circle cx="12" cy="12" r="4"/>
+                                <path d="M12 2v2 M12 20v2 M2 12h2 M20 12h2 M4.93 4.93l1.42 1.42 M17.65 17.65l1.42 1.42 M4.93 19.07l1.42-1.42 M17.65 6.35l1.42-1.42"/>
                             </svg>
                         </button>
                     {{ end }}

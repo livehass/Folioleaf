@@ -1,0 +1,7 @@
+name = "Folioleaf"
+license = "MIT"
+description = "A quiet, paper-inspired Hugo theme for personal portfolios."
+tags = ["portfolio", "minimal", "personal", "responsive", "dark-mode"]
+features = ["projects", "skills", "optional avatar", "light and dark mode"]
+[author]
+name = "Jorge Felipe"

@@ -19,6 +19,8 @@
 
 </div>
 
+[![Hugo CI](https://github.com/livehass/Folioleaf/actions/workflows/ci.yml/badge.svg)](https://github.com/livehass/Folioleaf/actions/workflows/ci.yml)
+
 Built with semantic HTML, CSS, Go templates, and a small optional JavaScript theme toggle.
 
 ## Features
@@ -74,6 +76,7 @@ Open <http://localhost:1313/>. To validate a production build, replace `hugo ser
 Set the following values in your site's `[params]` table. See `exampleSite/hugo.toml` for a complete example.
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 | Parameter         | Purpose                                                      |
 | ----------------- | ------------------------------------------------------------ |
 | `name`            | Profile name; defaults to the site title.                    |
@@ -102,6 +105,22 @@ Set the following values in your site's `[params]` table. See `exampleSite/hugo.
 | `showThemeToggle` | Show the manual color scheme toggle (default: `true`). |
 | `showThemeCredit` | Show footer credits (default: `true`). |
 >>>>>>> 8edf1f9 (feat: enhance project showcase and navigation)
+=======
+| Parameter         | Purpose                                                                                                               |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `name`            | Profile name; defaults to the site title.                                                                             |
+| `role`            | Professional title.                                                                                                   |
+| `bio`             | Short introduction.                                                                                                   |
+| `location`        | Optional location.                                                                                                    |
+| `avatar`          | Optional image path, relative to `static/`, or an image URL.                                                          |
+| `avatarAlt`       | Alternative text for the avatar.                                                                                      |
+| `skills`          | List of technical skills displayed horizontally.                                                                      |
+| `skillGroups`     | Optional grouped input; valid groups are flattened into the horizontal skills list and take precedence over `skills`. |
+| `projectLimit`    | Maximum number of homepage projects; `0` or omitted shows all.                                                        |
+| `description`     | Default metadata description.                                                                                         |
+| `showThemeToggle` | Show the manual color scheme toggle (default: `true`).                                                                |
+| `showThemeCredit` | Show footer credits (default: `true`).                                                                                |
+>>>>>>> 5a0c564 (ci: add automated Hugo build validation)
 
 ### Profile and avatar
 

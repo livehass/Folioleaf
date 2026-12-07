@@ -1,0 +1,66 @@
+name: Hugo CI
+
+on:
+    push:
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        name: Hugo ${{ matrix.hugo-version }}
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        strategy:
+            fail-fast: false
+            matrix:
+                hugo-version: ["0.158.0", "0.171.1"]
+
+        steps:
+            - name: Checkout theme
+              uses: actions/checkout@v4
+              with:
+                  path: folioleaf
+                  persist-credentials: false
+
+            - name: Set up Hugo
+              uses: peaceiris/actions-hugo@v3
+              with:
+                  hugo-version: ${{ matrix.hugo-version }}
+                  extended: false
+
+            - name: Display Hugo version
+              run: hugo version
+
+            - name: Build example site
+              shell: bash
+              run: |
+                  hugo \
+                      --source "$GITHUB_WORKSPACE/folioleaf/exampleSite" \
+                      --themesDir "$GITHUB_WORKSPACE" \
+                      --theme folioleaf \
+                      --destination "$RUNNER_TEMP/folioleaf-public" \
+                      --baseURL https://example.org/ \
+                      --minify \
+                      --panicOnWarning
+
+            - name: Verify generated pages and assets
+              shell: bash
+              run: |
+                  output="$RUNNER_TEMP/folioleaf-public"
+
+                  for page in index.html 404.html projects/index.html; do
+                      if [[ ! -s "$output/$page" ]]; then
+                          echo "::error::Missing or empty generated page: $page"
+                          exit 1
+                      fi
+                  done
+
+                  if ! find "$output" -type f -name '*.css' -size +0c -print -quit | grep -q .; then
+                      echo "::error::No non-empty CSS asset was generated."
+                      exit 1
+                  fi
+
+                  echo "Generated pages and CSS verified."

@@ -2,8 +2,12 @@
     <section class="article">
         <h1>{{ .Title }}</h1>
         {{ .Content }}
-        {{ range .Pages.ByWeight }}
-            {{ partial "project.html" . }}
+        {{ $pages := .Pages.ByWeight }}
+        {{ if and .IsSection (eq .Section "projects") }}
+            {{ $pages = (where site.RegularPages "Section" "projects").ByWeight }}
+        {{ end }}
+        {{ range $pages }}
+            {{ partial "project.html" (dict "page" . "heading" "h2") }}
         {{ end }}
     </section>
 {{ end }}

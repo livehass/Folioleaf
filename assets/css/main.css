@@ -287,20 +287,20 @@ button:focus-visible {
     border-top: 1px solid var(--line);
 }
 
-.project h3 {
+.project .project-title {
     margin: 0 0 4px;
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.5;
 }
 
-.project h3 a {
+.project .project-title a {
     color: var(--ink);
     text-decoration: none;
 }
 
-.project h3 a:hover,
-.project h3 a:focus-visible {
+.project .project-title a:hover,
+.project .project-title a:focus-visible {
     text-decoration: underline;
 }
 
@@ -350,13 +350,13 @@ button:focus-visible {
     font-size: clamp(2rem, 5vw, 2.5rem);
 }
 
-.article h2,
-.article h3 {
+.article h2:not(.project-title),
+.article h3:not(.project-title) {
     line-height: 1.35;
     margin-top: 1.5em;
 }
 
-.article h2 {
+.article h2:not(.project-title) {
     font-family: var(--serif);
     font-weight: 400;
     letter-spacing: -0.02em;

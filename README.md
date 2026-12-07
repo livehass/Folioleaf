@@ -73,6 +73,7 @@ Open <http://localhost:1313/>. To validate a production build, replace `hugo ser
 
 Set the following values in your site's `[params]` table. See `exampleSite/hugo.toml` for a complete example.
 
+<<<<<<< HEAD
 | Parameter         | Purpose                                                      |
 | ----------------- | ------------------------------------------------------------ |
 | `name`            | Profile name; defaults to the site title.                    |
@@ -85,6 +86,21 @@ Set the following values in your site's `[params]` table. See `exampleSite/hugo.
 | `description`     | Default metadata description.                                |
 | `showThemeToggle` | Show the manual color scheme toggle (default: `true`).       |
 | `showThemeCredit` | Show footer credits (default: `true`).                       |
+=======
+| Parameter | Purpose |
+| --- | --- |
+| `name` | Profile name; defaults to the site title. |
+| `role` | Professional title. |
+| `bio` | Short introduction. |
+| `location` | Optional location. |
+| `avatar` | Optional image path, relative to `static/`, or an image URL. |
+| `avatarAlt` | Alternative text for the avatar. |
+| `skills` | List of technical skills. |
+| `projectLimit` | Maximum number of homepage projects; `0` or omitted shows all. |
+| `description` | Default metadata description. |
+| `showThemeToggle` | Show the manual color scheme toggle (default: `true`). |
+| `showThemeCredit` | Show footer credits (default: `true`). |
+>>>>>>> 8edf1f9 (feat: enhance project showcase and navigation)
 
 ### Profile and avatar
 
@@ -112,7 +128,25 @@ Available icon names are `github`, `linkedin`, `email`, `globe`, and `link`. Use
 
 ### Projects
 
-Create Markdown files under `content/projects/`. Use front matter fields `title`, `description`, `weight`, `stack`, `repository`, and `demo` to configure each project. The homepage orders projects by `weight`.
+Create Markdown files under `content/projects/`. Each published file has its own project detail page. Use positive `weight` values to control the order; smaller values appear first. The title opens the detail page, while the arrow opens the repository, the demo if no repository is configured, or the detail page if neither is configured. Both external links appear on the detail page when provided.
+
+```toml
++++
+title = "My project"
+description = "A concise description of the project."
+weight = 10
+stack = ["Go", "SQL"]
+repository = "https://example.org/source"
+demo = "https://example.org/demo"
+draft = false
++++
+```
+
+The example URLs are placeholders; replace them with actual project URLs or omit them. Write the project details in Markdown below the front matter. To create a new draft, run `hugo new content projects/my-project.md` and set `draft = false` when it is ready.
+
+Set `projectLimit = 3` under `[params]` to show only the first three projects on the homepage. A `View all` link appears when more projects are available. Omit this setting or use `0` to show all projects. The example site uses `2` to demonstrate the archive. The projects archive lists all published projects regardless of the limit. The homepage section is hidden if there are no published projects.
+
+Optionally create `content/projects/_index.md` to customize the archive title and introduction.
 
 ### Appearance
 

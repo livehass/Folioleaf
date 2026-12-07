@@ -1,5 +1,10 @@
 {{ define "main" }}
     <article class="article">
+        {{ if eq .Section "projects" }}
+            {{ with site.GetPage "/projects" }}
+                <a class="social" href="{{ .RelPermalink }}">← {{ i18n "backToProjects" }}</a>
+            {{ end }}
+        {{ end }}
         <h1>{{ .Title }}</h1>
         {{ with .Description }}
             <p class="role">{{ . }}</p>
@@ -7,16 +12,16 @@
         {{ with .Params.stack }}
             <p class="tech">{{ delimit . " · " }}</p>
         {{ end }}
-        {{ .Content }}
         {{ if or .Params.repository .Params.demo }}
             <div class="socials">
                 {{ with .Params.repository }}
-                    <a href="{{ . }}">{{ i18n "repository" }} ↗</a>
+                    <a class="social" href="{{ . }}">{{ i18n "repository" }} ↗</a>
                 {{ end }}
                 {{ with .Params.demo }}
-                    <a href="{{ . }}">{{ i18n "demo" }} ↗</a>
+                    <a class="social" href="{{ . }}">{{ i18n "demo" }} ↗</a>
                 {{ end }}
             </div>
         {{ end }}
+        {{ .Content }}
     </article>
 {{ end }}

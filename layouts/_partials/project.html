@@ -1,16 +1,23 @@
+{{ $project := .page }}
 <article class="project">
     <div>
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        {{ with .Description }}
+        {{ if eq .heading "h2" }}
+            <h2 class="project-title"><a href="{{ $project.RelPermalink }}">{{ $project.Title }}</a></h2>
+        {{ else }}
+            <h3 class="project-title"><a href="{{ $project.RelPermalink }}">{{ $project.Title }}</a></h3>
+        {{ end }}
+        {{ with $project.Description }}
             <p>{{ . }}</p>
         {{ end }}
-        {{ with .Params.stack }}
+        {{ with $project.Params.stack }}
             <div class="tech">{{ delimit . " · " }}</div>
         {{ end }}
     </div>
-    {{ with .Params.repository }}
-        <a class="project-link" href="{{ . }}" aria-label="{{ i18n "repository" }}: {{ $.Title }}">↗</a>
+    {{ if $project.Params.repository }}
+        <a class="project-link" href="{{ $project.Params.repository }}" aria-label="{{ i18n "repository" }}: {{ $project.Title }}">↗</a>
+    {{ else if $project.Params.demo }}
+        <a class="project-link" href="{{ $project.Params.demo }}" aria-label="{{ i18n "demo" }}: {{ $project.Title }}">↗</a>
     {{ else }}
-        <a class="project-link" href="{{ .RelPermalink }}" aria-label="{{ .Title }}">→</a>
+        <a class="project-link" href="{{ $project.RelPermalink }}" aria-label="{{ i18n "projectDetails" }}: {{ $project.Title }}">→</a>
     {{ end }}
 </article>

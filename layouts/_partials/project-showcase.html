@@ -1,0 +1,21 @@
+{{ $projects := (where site.RegularPages "Section" "projects").ByWeight }}
+{{ with $projects }}
+    {{ $visible := . }}
+    {{ $limit := int (site.Params.projectLimit | default 0) }}
+    {{ if and (gt $limit 0) (lt $limit (len .)) }}
+        {{ $visible = first $limit . }}
+    {{ end }}
+    <section class="section" id="projects">
+        <div class="section-heading">
+            <h2>{{ i18n "projects" }}</h2>
+            {{ if lt (len $visible) (len .) }}
+                {{ with site.GetPage "/projects" }}
+                    <a href="{{ .RelPermalink }}">{{ i18n "viewAllProjects" }} →</a>
+                {{ end }}
+            {{ end }}
+        </div>
+        {{ range $visible }}
+            {{ partial "project.html" (dict "page" . "heading" "h3") }}
+        {{ end }}
+    </section>
+{{ end }}

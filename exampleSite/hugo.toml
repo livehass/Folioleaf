@@ -6,26 +6,28 @@ theme = "folioleaf"
 disableKinds = ["taxonomy", "term", "RSS"]
 
 [params]
-    name = "Alex Morgan"
-    role = "Software developer"
-    bio = "I build thoughtful, useful software and enjoy contributing to open source."
-    location = "Somewhere on Earth"
-    skills = ["Go", "JavaScript", "SQL", "Git"]
-    showThemeToggle = true
-    showThemeCredit = true
-    # Uncomment to enable the optional example avatar.
-    # avatar = "images/profile.svg"
-    # avatarAlt = "Alex Morgan initials"
+name = "Alex Morgan"
+role = "Software developer"
+bio = "I build thoughtful, useful software and enjoy contributing to open source."
+location = "Somewhere on Earth"
+skills = ["Go", "JavaScript", "SQL", "Git"]
+showThemeToggle = true
+showThemeCredit = true
+# Display two projects on the homepage; use 0 to show all.
+projectLimit = 2
+# Uncomment to enable the optional example avatar.
+# avatar = "images/profile.svg"
+# avatarAlt = "Alex Morgan initials"
 
 [[params.socials]]
-    name = "GitHub"
-    icon = "github"
-    url = "https://github.com/"
+name = "GitHub"
+icon = "github"
+url = "https://github.com/"
 
 [[params.socials]]
-    name = "LinkedIn"
-    icon = "linkedin"
-    url = "https://www.linkedin.com/"
+name = "LinkedIn"
+icon = "linkedin"
+url = "https://www.linkedin.com/"
 
 # Additional optional links:
 # [[params.socials]]

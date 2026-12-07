@@ -1,6 +1,17 @@
 # Folioleaf
 
-**Less noise. More substance.**
+<div align="center">
+    <img src="images/folioleaf-banner.svg" alt="Folioleaf — Less noise. More substance." width="100%">
+
+    <p>A quiet, paper-inspired Hugo theme for minimal personal portfolios.</p>
+
+    <p>
+        <a href="https://gohugo.io/">Hugo</a> ·
+        <a href="https://github.com/livehass/Folioleaf/issues">Issues</a> ·
+        <a href="https://github.com/livehass/Folioleaf/releases">Releases</a>
+    </p>
+
+</div>
 
 A quiet, paper-inspired Hugo theme for minimal personal portfolios. Built with semantic HTML, CSS, Go templates, and a small optional JavaScript theme toggle.
 
@@ -56,18 +67,18 @@ Open <http://localhost:1313/>. To validate a production build, replace `hugo ser
 
 Set the following values in your site's `[params]` table. See `exampleSite/hugo.toml` for a complete example.
 
-| Parameter | Purpose |
-| --- | --- |
-| `name` | Profile name; defaults to the site title. |
-| `role` | Professional title. |
-| `bio` | Short introduction. |
-| `location` | Optional location. |
-| `avatar` | Optional image path, relative to `static/`, or an image URL. |
-| `avatarAlt` | Alternative text for the avatar. |
-| `skills` | List of technical skills. |
-| `description` | Default metadata description. |
-| `showThemeToggle` | Show the manual color scheme toggle (default: `true`). |
-| `showThemeCredit` | Show footer credits (default: `true`). |
+| Parameter         | Purpose                                                      |
+| ----------------- | ------------------------------------------------------------ |
+| `name`            | Profile name; defaults to the site title.                    |
+| `role`            | Professional title.                                          |
+| `bio`             | Short introduction.                                          |
+| `location`        | Optional location.                                           |
+| `avatar`          | Optional image path, relative to `static/`, or an image URL. |
+| `avatarAlt`       | Alternative text for the avatar.                             |
+| `skills`          | List of technical skills.                                    |
+| `description`     | Default metadata description.                                |
+| `showThemeToggle` | Show the manual color scheme toggle (default: `true`).       |
+| `showThemeCredit` | Show footer credits (default: `true`).                       |
 
 Social links use `[[params.socials]]` entries with `name`, `icon`, and `url`. Omit optional profile fields or social entries to hide them. Place local avatar images in the site's `static/` directory.
 

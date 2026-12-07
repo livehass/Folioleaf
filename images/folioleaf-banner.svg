@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 320 120" role="img" aria-labelledby="title description">
+    <title id="title">Folioleaf</title>
+    <desc id="description">Less noise. More substance.</desc>
+    <rect width="320" height="120" rx="4" fill="#F7F5EE" />
+    <g transform="translate(0 10)" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">
+        <text x="160" y="47" font-size="46" fill="#292C28">folioleaf.</text>
+        <text x="160" y="76" font-size="14" fill="#62655C">Less noise. More substance.</text>
+    </g>
+</svg>

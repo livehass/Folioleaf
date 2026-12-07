@@ -1,6 +1,11 @@
 <div align="center">
 <<<<<<< HEAD
     <img src="images/folioleaf-banner.svg" alt="Folioleaf — Less noise. More substance." width="60%">
+</div>
+
+[![Hugo CI](https://github.com/livehass/Folioleaf/actions/workflows/ci.yml/badge.svg)](https://github.com/livehass/Folioleaf/actions/workflows/ci.yml)
+
+<div>
 
 <p>A quiet, paper-inspired Hugo theme for minimal personal portfolios.</p>
 
@@ -10,7 +15,7 @@
     <p>A quiet, paper-inspired Hugo theme for minimal personal portfolios.</p>
     <p>
 
-> > > > > > > 6bb0a41 (feat: enhance profile and social links)
+
 
         <a href="https://gohugo.io/">Hugo</a> ·
         <a href="https://github.com/livehass/Folioleaf/issues">Issues</a> ·
@@ -77,18 +82,18 @@ Set the following values in your site's `[params]` table. See `exampleSite/hugo.
 
 <<<<<<< HEAD
 <<<<<<< HEAD
-| Parameter         | Purpose                                                      |
+| Parameter | Purpose |
 | ----------------- | ------------------------------------------------------------ |
-| `name`            | Profile name; defaults to the site title.                    |
-| `role`            | Professional title.                                          |
-| `bio`             | Short introduction.                                          |
-| `location`        | Optional location.                                           |
-| `avatar`          | Optional image path, relative to `static/`, or an image URL. |
-| `avatarAlt`       | Alternative text for the avatar.                             |
-| `skills`          | List of technical skills.                                    |
-| `description`     | Default metadata description.                                |
-| `showThemeToggle` | Show the manual color scheme toggle (default: `true`).       |
-| `showThemeCredit` | Show footer credits (default: `true`).                       |
+| `name` | Profile name; defaults to the site title. |
+| `role` | Professional title. |
+| `bio` | Short introduction. |
+| `location` | Optional location. |
+| `avatar` | Optional image path, relative to `static/`, or an image URL. |
+| `avatarAlt` | Alternative text for the avatar. |
+| `skills` | List of technical skills. |
+| `description` | Default metadata description. |
+| `showThemeToggle` | Show the manual color scheme toggle (default: `true`). |
+| `showThemeCredit` | Show footer credits (default: `true`). |
 =======
 | Parameter | Purpose |
 | --- | --- |
@@ -104,23 +109,25 @@ Set the following values in your site's `[params]` table. See `exampleSite/hugo.
 | `description` | Default metadata description. |
 | `showThemeToggle` | Show the manual color scheme toggle (default: `true`). |
 | `showThemeCredit` | Show footer credits (default: `true`). |
->>>>>>> 8edf1f9 (feat: enhance project showcase and navigation)
-=======
-| Parameter         | Purpose                                                                                                               |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `name`            | Profile name; defaults to the site title.                                                                             |
-| `role`            | Professional title.                                                                                                   |
-| `bio`             | Short introduction.                                                                                                   |
-| `location`        | Optional location.                                                                                                    |
-| `avatar`          | Optional image path, relative to `static/`, or an image URL.                                                          |
-| `avatarAlt`       | Alternative text for the avatar.                                                                                      |
-| `skills`          | List of technical skills displayed horizontally.                                                                      |
-| `skillGroups`     | Optional grouped input; valid groups are flattened into the horizontal skills list and take precedence over `skills`. |
-| `projectLimit`    | Maximum number of homepage projects; `0` or omitted shows all.                                                        |
-| `description`     | Default metadata description.                                                                                         |
-| `showThemeToggle` | Show the manual color scheme toggle (default: `true`).                                                                |
-| `showThemeCredit` | Show footer credits (default: `true`).                                                                                |
->>>>>>> 5a0c564 (ci: add automated Hugo build validation)
+
+> > > > > > > # 8edf1f9 (feat: enhance project showcase and navigation)
+> > > > > > >
+> > > > > > > | Parameter         | Purpose                                                                                                               |
+> > > > > > > | ----------------- | --------------------------------------------------------------------------------------------------------------------- |
+> > > > > > > | `name`            | Profile name; defaults to the site title.                                                                             |
+> > > > > > > | `role`            | Professional title.                                                                                                   |
+> > > > > > > | `bio`             | Short introduction.                                                                                                   |
+> > > > > > > | `location`        | Optional location.                                                                                                    |
+> > > > > > > | `avatar`          | Optional image path, relative to `static/`, or an image URL.                                                          |
+> > > > > > > | `avatarAlt`       | Alternative text for the avatar.                                                                                      |
+> > > > > > > | `skills`          | List of technical skills displayed horizontally.                                                                      |
+> > > > > > > | `skillGroups`     | Optional grouped input; valid groups are flattened into the horizontal skills list and take precedence over `skills`. |
+> > > > > > > | `projectLimit`    | Maximum number of homepage projects; `0` or omitted shows all.                                                        |
+> > > > > > > | `description`     | Default metadata description.                                                                                         |
+> > > > > > > | `showThemeToggle` | Show the manual color scheme toggle (default: `true`).                                                                |
+> > > > > > > | `showThemeCredit` | Show footer credits (default: `true`).                                                                                |
+> > > > > > >
+> > > > > > > 5a0c564 (ci: add automated Hugo build validation)
 
 ### Profile and avatar
 

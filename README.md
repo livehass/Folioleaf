@@ -1,5 +1,5 @@
 <div align="center">
-    <img src="images/folioleaf-banner.svg" alt="Folioleaf — Less noise. More substance." width="100%">
+    <img src="images/folioleaf-banner.svg" alt="Folioleaf — Less noise. More substance." width="60%">
 
 <p>A quiet, paper-inspired Hugo theme for minimal personal portfolios.</p>
 

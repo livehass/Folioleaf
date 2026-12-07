@@ -1,9 +1,9 @@
 <div align="center">
     <img src="images/folioleaf-banner.svg" alt="Folioleaf — Less noise. More substance." width="100%">
 
-    <p>A quiet, paper-inspired Hugo theme for minimal personal portfolios.</p>
+<p>A quiet, paper-inspired Hugo theme for minimal personal portfolios.</p>
 
-    <p>
+  <p>
         <a href="https://gohugo.io/">Hugo</a> ·
         <a href="https://github.com/livehass/Folioleaf/issues">Issues</a> ·
         <a href="https://github.com/livehass/Folioleaf/releases">Releases</a>

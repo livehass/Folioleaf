@@ -1,0 +1,25 @@
+<section class="hero">
+    <div class="hero-copy">
+        {{ with site.Params.location }}
+            <p class="eyebrow">{{ . }}</p>
+        {{ end }}
+        <h1>{{ site.Params.name | default site.Title }}</h1>
+        {{ with site.Params.role }}
+            <p class="role">{{ . }}</p>
+        {{ end }}
+        {{ with site.Params.bio }}
+            <p class="bio">{{ . }}</p>
+        {{ end }}
+        {{ partial "social-links.html" . }}
+    </div>
+    {{ with site.Params.avatar }}
+        <img
+            class="avatar"
+            src="{{ . | relURL }}"
+            width="82"
+            height="82"
+            alt="{{ site.Params.avatarAlt | default "" }}"
+            decoding="async"
+        >
+    {{ end }}
+</section>

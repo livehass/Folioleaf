@@ -1,0 +1,21 @@
+{{ $hasLinks := false }}
+{{ range site.Params.socials }}
+    {{ if and .name .url }}
+        {{ $hasLinks = true }}
+    {{ end }}
+{{ end }}
+{{ if $hasLinks }}
+    <nav class="socials" aria-label="{{ i18n "socialLinks" }}">
+        {{ range site.Params.socials }}
+            {{ if and .name .url }}
+                <a class="social" href="{{ .url }}">
+                    {{ $icon := .icon | default "link" | lower }}
+                    {{ if ne $icon "none" }}
+                        {{ partial "social-icon.html" $icon }}
+                    {{ end }}
+                    {{ .name }}
+                </a>
+            {{ end }}
+        {{ end }}
+    </nav>
+{{ end }}

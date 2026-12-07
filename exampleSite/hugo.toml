@@ -13,8 +13,9 @@ disableKinds = ["taxonomy", "term", "RSS"]
     skills = ["Go", "JavaScript", "SQL", "Git"]
     showThemeToggle = true
     showThemeCredit = true
-    # avatar = "images/profile.jpg"
-    # avatarAlt = "Portrait"
+    # Uncomment to enable the optional example avatar.
+    # avatar = "images/profile.svg"
+    # avatarAlt = "Alex Morgan initials"
 
 [[params.socials]]
     name = "GitHub"
@@ -25,3 +26,19 @@ disableKinds = ["taxonomy", "term", "RSS"]
     name = "LinkedIn"
     icon = "linkedin"
     url = "https://www.linkedin.com/"
+
+# Additional optional links:
+# [[params.socials]]
+#     name = "Email"
+#     icon = "email"
+#     url = "mailto:alex@example.org"
+#
+# [[params.socials]]
+#     name = "Website"
+#     icon = "globe"
+#     url = "https://example.org/"
+#
+# [[params.socials]]
+#     name = "Plain text link"
+#     icon = "none"
+#     url = "https://example.org/"

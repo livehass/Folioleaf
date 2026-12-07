@@ -1,9 +1,17 @@
 <div align="center">
+<<<<<<< HEAD
     <img src="images/folioleaf-banner.svg" alt="Folioleaf — Less noise. More substance." width="60%">
 
 <p>A quiet, paper-inspired Hugo theme for minimal personal portfolios.</p>
 
-  <p>
+# <p>
+
+    <img src="images/folioleaf-banner.svg" alt="Folioleaf — Less noise. More substance." width="100%">
+    <p>A quiet, paper-inspired Hugo theme for minimal personal portfolios.</p>
+    <p>
+
+> > > > > > > 6bb0a41 (feat: enhance profile and social links)
+
         <a href="https://gohugo.io/">Hugo</a> ·
         <a href="https://github.com/livehass/Folioleaf/issues">Issues</a> ·
         <a href="https://github.com/livehass/Folioleaf/releases">Releases</a>
@@ -11,7 +19,7 @@
 
 </div>
 
-A quiet, paper-inspired Hugo theme for minimal personal portfolios. Built with semantic HTML, CSS, Go templates, and a small optional JavaScript theme toggle.
+Built with semantic HTML, CSS, Go templates, and a small optional JavaScript theme toggle.
 
 ## Features
 
@@ -78,7 +86,29 @@ Set the following values in your site's `[params]` table. See `exampleSite/hugo.
 | `showThemeToggle` | Show the manual color scheme toggle (default: `true`).       |
 | `showThemeCredit` | Show footer credits (default: `true`).                       |
 
-Social links use `[[params.socials]]` entries with `name`, `icon`, and `url`. Omit optional profile fields or social entries to hide them. Place local avatar images in the site's `static/` directory.
+### Profile and avatar
+
+The profile is optional apart from its heading, which falls back to the site title. Omit the role, location, bio, avatar, or social entries to hide them. Place local avatar images in the site's `static/` directory and use a path without a leading slash, such as `images/profile.jpg`. An absolute HTTPS image URL is also supported; local files are recommended for privacy and reliability. Square images work best. Set `avatarAlt` when the image conveys meaningful information; leave it empty for a decorative image beside the profile name.
+
+To try the included monogram in the example site, uncomment `avatar` and `avatarAlt` in `exampleSite/hugo.toml`.
+
+### Social links
+
+Add any number of `[[params.socials]]` entries after the `[params]` table in the site configuration. Each entry needs a non-empty `name` and `url`; incomplete entries are skipped. Links are displayed in configuration order and open in the current tab.
+
+```toml
+[[params.socials]]
+    name = "GitHub"
+    icon = "github"
+    url = "https://github.com/"
+
+[[params.socials]]
+    name = "Email"
+    icon = "email"
+    url = "mailto:alex@example.org"
+```
+
+Available icon names are `github`, `linkedin`, `email`, `globe`, and `link`. Use `none` for a text-only link. Missing or unrecognized icon names use the generic link icon. Remove all social entries to hide the section. No external icon library or JavaScript is required.
 
 ### Projects
 

@@ -1,0 +1,69 @@
+name: Deploy Folioleaf demo
+
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+
+concurrency:
+    group: folioleaf-pages
+    cancel-in-progress: false
+
+jobs:
+    build:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+
+        steps:
+            - name: Checkout theme
+              uses: actions/checkout@v4
+              with:
+                  path: folioleaf
+                  persist-credentials: false
+
+            - name: Set up Hugo
+              uses: peaceiris/actions-hugo@v3
+              with:
+                  hugo-version: '0.171.1'
+                  extended: false
+
+            - name: Configure GitHub Pages
+              id: pages
+              uses: actions/configure-pages@v5
+
+            - name: Build demo site
+              shell: bash
+              env:
+                  PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+              run: |
+                  hugo \
+                      --source "$GITHUB_WORKSPACE/folioleaf/exampleSite" \
+                      --themesDir "$GITHUB_WORKSPACE" \
+                      --theme folioleaf \
+                      --destination "$RUNNER_TEMP/folioleaf-demo" \
+                      --baseURL "${PAGES_BASE_URL%/}/" \
+                      --minify \
+                      --panicOnWarning
+
+            - name: Upload demo artifact
+              uses: actions/upload-pages-artifact@v4
+              with:
+                  path: ${{ runner.temp }}/folioleaf-demo
+
+    deploy:
+        needs: build
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+
+        steps:
+            - name: Deploy demo to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v4

@@ -1,30 +1,17 @@
 <div align="center">
-<<<<<<< HEAD
-    <img src="images/folioleaf-banner.svg" alt="Folioleaf — Less noise. More substance." width="60%">
-</div>
-
-[![Hugo CI](https://github.com/livehass/Folioleaf/actions/workflows/ci.yml/badge.svg)](https://github.com/livehass/Folioleaf/actions/workflows/ci.yml)
-
-<div>
-
-<p>A quiet, paper-inspired Hugo theme for minimal personal portfolios.</p>
-
-# <p>
-
     <img src="images/folioleaf-banner.svg" alt="Folioleaf — Less noise. More substance." width="100%">
+    <p>
+        <a href="https://github.com/livehass/Folioleaf/actions/workflows/ci.yml">
+            <img src="https://github.com/livehass/Folioleaf/actions/workflows/ci.yml/badge.svg" alt="Hugo CI">
+        </a>
+    </p>
     <p>A quiet, paper-inspired Hugo theme for minimal personal portfolios.</p>
     <p>
-
-
-
         <a href="https://gohugo.io/">Hugo</a> ·
         <a href="https://github.com/livehass/Folioleaf/issues">Issues</a> ·
         <a href="https://github.com/livehass/Folioleaf/releases">Releases</a>
     </p>
-
 </div>
-
-[![Hugo CI](https://github.com/livehass/Folioleaf/actions/workflows/ci.yml/badge.svg)](https://github.com/livehass/Folioleaf/actions/workflows/ci.yml)
 
 Built with semantic HTML, CSS, Go templates, and a small optional JavaScript theme toggle.
 
@@ -80,54 +67,20 @@ Open <http://localhost:1313/>. To validate a production build, replace `hugo ser
 
 Set the following values in your site's `[params]` table. See `exampleSite/hugo.toml` for a complete example.
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-| Parameter | Purpose |
-| ----------------- | ------------------------------------------------------------ |
-| `name` | Profile name; defaults to the site title. |
-| `role` | Professional title. |
-| `bio` | Short introduction. |
-| `location` | Optional location. |
-| `avatar` | Optional image path, relative to `static/`, or an image URL. |
-| `avatarAlt` | Alternative text for the avatar. |
-| `skills` | List of technical skills. |
-| `description` | Default metadata description. |
-| `showThemeToggle` | Show the manual color scheme toggle (default: `true`). |
-| `showThemeCredit` | Show footer credits (default: `true`). |
-=======
-| Parameter | Purpose |
-| --- | --- |
-| `name` | Profile name; defaults to the site title. |
-| `role` | Professional title. |
-| `bio` | Short introduction. |
-| `location` | Optional location. |
-| `avatar` | Optional image path, relative to `static/`, or an image URL. |
-| `avatarAlt` | Alternative text for the avatar. |
-| `skills` | List of technical skills displayed horizontally. |
-| `skillGroups` | Optional grouped input; valid groups are flattened into the horizontal skills list and take precedence over `skills`. |
-| `projectLimit` | Maximum number of homepage projects; `0` or omitted shows all. |
-| `description` | Default metadata description. |
-| `showThemeToggle` | Show the manual color scheme toggle (default: `true`). |
-| `showThemeCredit` | Show footer credits (default: `true`). |
-
-> > > > > > > # 8edf1f9 (feat: enhance project showcase and navigation)
-> > > > > > >
-> > > > > > > | Parameter         | Purpose                                                                                                               |
-> > > > > > > | ----------------- | --------------------------------------------------------------------------------------------------------------------- |
-> > > > > > > | `name`            | Profile name; defaults to the site title.                                                                             |
-> > > > > > > | `role`            | Professional title.                                                                                                   |
-> > > > > > > | `bio`             | Short introduction.                                                                                                   |
-> > > > > > > | `location`        | Optional location.                                                                                                    |
-> > > > > > > | `avatar`          | Optional image path, relative to `static/`, or an image URL.                                                          |
-> > > > > > > | `avatarAlt`       | Alternative text for the avatar.                                                                                      |
-> > > > > > > | `skills`          | List of technical skills displayed horizontally.                                                                      |
-> > > > > > > | `skillGroups`     | Optional grouped input; valid groups are flattened into the horizontal skills list and take precedence over `skills`. |
-> > > > > > > | `projectLimit`    | Maximum number of homepage projects; `0` or omitted shows all.                                                        |
-> > > > > > > | `description`     | Default metadata description.                                                                                         |
-> > > > > > > | `showThemeToggle` | Show the manual color scheme toggle (default: `true`).                                                                |
-> > > > > > > | `showThemeCredit` | Show footer credits (default: `true`).                                                                                |
-> > > > > > >
-> > > > > > > 5a0c564 (ci: add automated Hugo build validation)
+| Parameter         | Purpose                                                                                                               |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `name`            | Profile name; defaults to the site title.                                                                             |
+| `role`            | Professional title.                                                                                                   |
+| `bio`             | Short introduction.                                                                                                   |
+| `location`        | Optional location.                                                                                                    |
+| `avatar`          | Optional image path, relative to `static/`, or an image URL.                                                          |
+| `avatarAlt`       | Alternative text for the avatar.                                                                                      |
+| `skills`          | List of technical skills displayed horizontally.                                                                      |
+| `skillGroups`     | Optional grouped input; valid groups are flattened into the horizontal skills list and take precedence over `skills`. |
+| `projectLimit`    | Maximum number of homepage projects; `0` or omitted shows all.                                                        |
+| `description`     | Default metadata description.                                                                                         |
+| `showThemeToggle` | Show the manual color scheme toggle (default: `true`).                                                                |
+| `showThemeCredit` | Show footer credits (default: `true`).                                                                                |
 
 ### Profile and avatar
 
@@ -201,15 +154,19 @@ Skills are always displayed as a horizontal, dot-separated list that wraps natur
 
 The CSS custom properties in `assets/css/main.css` control colors, typography, and content width. Set `showThemeToggle = false` to follow system colors without a manual toggle. English interface strings are stored in `i18n/en.toml`.
 
+## SEO and performance
+
+Folioleaf includes canonical URLs, page descriptions, Open Graph and X/Twitter card metadata, and optional social sharing images. See [SEO and social sharing](docs/seo.md) for configuration and production checks.
+
+## Continuous integration
+
+The [Hugo CI workflow](.github/workflows/ci.yml) validates the example site on pushes, pull requests, and manual runs using Hugo 0.158.0 and 0.171.1. It builds with minification and fails on warnings, then checks generated pages and CSS assets. See [CI documentation](docs/ci.md) for details.
+
 ## Development status
 
 Folioleaf is in early development. Build compatibility, accessibility, responsive layouts, performance, and official theme gallery assets will be validated before the first stable release.
 
 Contributions and issue reports are welcome. Please keep source code readable and use English for documentation, commit messages, and pull requests.
-
-## Inspiration
-
-The visual direction is inspired by [Evershibui](https://github.com/9zxu/evershibui) and [Hugo Paper](https://github.com/nanxiaobei/hugo-paper). Folioleaf is an independent implementation designed for portfolios.
 
 ## License
 

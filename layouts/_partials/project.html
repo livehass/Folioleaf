@@ -1,1 +1,16 @@
-<article class="project"><div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ with .Description }}<p>{{ . }}</p>{{ end }}{{ with .Params.stack }}<div class="tech">{{ delimit . " · " }}</div>{{ end }}</div>{{ with .Params.repository }}<a class="project-link" href="{{ . }}" aria-label="{{ i18n "repository" }}: {{ $.Title }}">↗</a>{{ else }}<a class="project-link" href="{{ .RelPermalink }}" aria-label="{{ .Title }}">→</a>{{ end }}</article>
+<article class="project">
+    <div>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{ with .Description }}
+            <p>{{ . }}</p>
+        {{ end }}
+        {{ with .Params.stack }}
+            <div class="tech">{{ delimit . " · " }}</div>
+        {{ end }}
+    </div>
+    {{ with .Params.repository }}
+        <a class="project-link" href="{{ . }}" aria-label="{{ i18n "repository" }}: {{ $.Title }}">↗</a>
+    {{ else }}
+        <a class="project-link" href="{{ .RelPermalink }}" aria-label="{{ .Title }}">→</a>
+    {{ end }}
+</article>

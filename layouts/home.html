@@ -1,13 +1,54 @@
 {{ define "main" }}
-<section class="hero"><div class="hero-copy">
-{{ with site.Params.location }}<p class="eyebrow">{{ . }}</p>{{ end }}
-<h1>{{ site.Params.name | default site.Title }}</h1>
-{{ with site.Params.role }}<p class="role">{{ . }}</p>{{ end }}
-{{ with site.Params.bio }}<p class="bio">{{ . }}</p>{{ end }}
-{{ with site.Params.socials }}<div class="socials">{{ range . }}<a class="social" href="{{ .url }}">{{ partial "social-icon.html" (.icon | default "link") }}{{ .name }}</a>{{ end }}</div>{{ end }}
-</div>{{ with site.Params.avatar }}<img class="avatar" src="{{ . | relURL }}" width="82" height="82" alt="{{ site.Params.avatarAlt | default "" }}">{{ end }}</section>
-{{ with .Content }}<div class="section">{{ . }}</div>{{ end }}
-{{ $projects := where site.RegularPages "Section" "projects" }}
-{{ with $projects }}<section class="section" id="projects"><div class="section-heading"><h2>{{ i18n "projects" }}</h2></div>{{ range .ByWeight }}{{ partial "project.html" . }}{{ end }}</section>{{ end }}
-{{ with site.Params.skills }}<section class="section" id="skills"><div class="section-heading"><h2>{{ i18n "skills" }}</h2></div><p class="skills">{{ delimit . " · " }}</p></section>{{ end }}
+    <section class="hero">
+        <div class="hero-copy">
+            {{ with site.Params.location }}
+                <p class="eyebrow">{{ . }}</p>
+            {{ end }}
+            <h1>{{ site.Params.name | default site.Title }}</h1>
+            {{ with site.Params.role }}
+                <p class="role">{{ . }}</p>
+            {{ end }}
+            {{ with site.Params.bio }}
+                <p class="bio">{{ . }}</p>
+            {{ end }}
+            {{ with site.Params.socials }}
+                <div class="socials">
+                    {{ range . }}
+                        <a class="social" href="{{ .url }}">
+                            {{ partial "social-icon.html" (.icon | default "link") }}
+                            {{ .name }}
+                        </a>
+                    {{ end }}
+                </div>
+            {{ end }}
+        </div>
+        {{ with site.Params.avatar }}
+            <img class="avatar" src="{{ . | relURL }}" width="82" height="82" alt="{{ site.Params.avatarAlt | default "" }}">
+        {{ end }}
+    </section>
+
+    {{ with .Content }}
+        <div class="section">{{ . }}</div>
+    {{ end }}
+
+    {{ $projects := where site.RegularPages "Section" "projects" }}
+    {{ with $projects }}
+        <section class="section" id="projects">
+            <div class="section-heading">
+                <h2>{{ i18n "projects" }}</h2>
+            </div>
+            {{ range .ByWeight }}
+                {{ partial "project.html" . }}
+            {{ end }}
+        </section>
+    {{ end }}
+
+    {{ with site.Params.skills }}
+        <section class="section" id="skills">
+            <div class="section-heading">
+                <h2>{{ i18n "skills" }}</h2>
+            </div>
+            <p class="skills">{{ delimit . " · " }}</p>
+        </section>
+    {{ end }}
 {{ end }}

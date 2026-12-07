@@ -1,1 +1,22 @@
-{{ define "main" }}<article class="article"><h1>{{ .Title }}</h1>{{ with .Description }}<p class="role">{{ . }}</p>{{ end }}{{ with .Params.stack }}<p class="tech">{{ delimit . " · " }}</p>{{ end }}{{ .Content }}<div class="socials">{{ with .Params.repository }}<a href="{{ . }}">{{ i18n "repository" }} ↗</a>{{ end }}{{ with .Params.demo }}<a href="{{ . }}">{{ i18n "demo" }} ↗</a>{{ end }}</div></article>{{ end }}
+{{ define "main" }}
+    <article class="article">
+        <h1>{{ .Title }}</h1>
+        {{ with .Description }}
+            <p class="role">{{ . }}</p>
+        {{ end }}
+        {{ with .Params.stack }}
+            <p class="tech">{{ delimit . " · " }}</p>
+        {{ end }}
+        {{ .Content }}
+        {{ if or .Params.repository .Params.demo }}
+            <div class="socials">
+                {{ with .Params.repository }}
+                    <a href="{{ . }}">{{ i18n "repository" }} ↗</a>
+                {{ end }}
+                {{ with .Params.demo }}
+                    <a href="{{ . }}">{{ i18n "demo" }} ↗</a>
+                {{ end }}
+            </div>
+        {{ end }}
+    </article>
+{{ end }}

@@ -1,24 +1,27 @@
 baseURL = "https://example.org/"
- title = "Alex Morgan"
- languageCode = "en-US"
- defaultContentLanguage = "en"
- theme = "folioleaf"
- disableKinds = ["taxonomy", "term", "RSS"]
- [params]
- name = "Alex Morgan"
- role = "Software developer"
- bio = "I build thoughtful, useful software and enjoy contributing to open source."
- location = "Somewhere on Earth"
- skills = ["Go", "JavaScript", "SQL", "Git"]
- showThemeToggle = true
- showThemeCredit = true
- # avatar = "images/profile.jpg"
- # avatarAlt = "Portrait"
- [[params.socials]]
-name = "GitHub"
-icon = "github"
-url = "https://github.com/"
+title = "Alex Morgan"
+locale = "en-US"
+defaultContentLanguage = "en"
+theme = "folioleaf"
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+    name = "Alex Morgan"
+    role = "Software developer"
+    bio = "I build thoughtful, useful software and enjoy contributing to open source."
+    location = "Somewhere on Earth"
+    skills = ["Go", "JavaScript", "SQL", "Git"]
+    showThemeToggle = true
+    showThemeCredit = true
+    # avatar = "images/profile.jpg"
+    # avatarAlt = "Portrait"
+
 [[params.socials]]
-name = "LinkedIn"
-icon = "linkedin"
-url = "https://www.linkedin.com/"
+    name = "GitHub"
+    icon = "github"
+    url = "https://github.com/"
+
+[[params.socials]]
+    name = "LinkedIn"
+    icon = "linkedin"
+    url = "https://www.linkedin.com/"

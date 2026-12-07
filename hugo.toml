@@ -1,6 +1,7 @@
 [module.hugoVersion]
-min = "0.146.0"
-extended = false
+    min = "0.158.0"
+    extended = false
+
 [params]
-showThemeToggle = true
-showThemeCredit = true
+    showThemeToggle = true
+    showThemeCredit = true

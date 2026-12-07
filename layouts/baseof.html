@@ -1,20 +1,51 @@
 <!doctype html>
-<html lang="{{ site.Language.LanguageCode | default "en" }}">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
-{{ with .Description | default site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
-<link rel="canonical" href="{{ .Permalink }}">
-{{ $css := resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-{{ if site.Params.showThemeToggle }}{{ $js := resources.Get "js/theme.js" | minify | fingerprint }}<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>{{ end }}
-</head>
-<body><a class="skip" href="#main">{{ i18n "skip" }}</a><div class="shell">
-<header class="top"><a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a><div class="top-right">{{ with site.Menus.main }}<nav aria-label="{{ i18n "navigation" }}">{{ range . }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}</nav>{{ end }}{{ if site.Params.showThemeToggle }}<button type="button" class="mode" data-toggle-theme hidden aria-label="{{ i18n "toggleTheme" }}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.2 9 9 0 1 0 20.8 14.2Z"/></svg></button>{{ end }}</div></header>
-<main id="main">{{ block "main" . }}{{ end }}</main>
-<footer class="footer">
-  <span>© {{ now.Year }} {{ site.Params.name | default site.Title }}</span>
-  {{ if site.Params.showThemeCredit }}
-  <span><a href="https://gohugo.io/">Hugo</a> · <a href="https://github.com/livehass/Folioleaf">Folioleaf</a></span>
-  {{ end }}
-</footer>
-</div></body></html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+        {{ with .Description | default site.Params.description }}
+            <meta name="description" content="{{ . }}">
+        {{ end }}
+        <link rel="canonical" href="{{ .Permalink }}">
+        {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+        <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+        {{ if site.Params.showThemeToggle }}
+            {{ $js := resources.Get "js/theme.js" | minify | fingerprint }}
+            <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+        {{ end }}
+    </head>
+    <body>
+        <a class="skip" href="#main">{{ i18n "skip" }}</a>
+        <div class="shell">
+            <header class="top">
+                <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+                <div class="top-right">
+                    {{ with site.Menus.main }}
+                        <nav aria-label="{{ i18n "navigation" }}">
+                            {{ range . }}
+                                <a href="{{ .URL }}">{{ .Name }}</a>
+                            {{ end }}
+                        </nav>
+                    {{ end }}
+                    {{ if site.Params.showThemeToggle }}
+                        <button type="button" class="mode" data-toggle-theme hidden aria-label="{{ i18n "toggleTheme" }}" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20.8 14.2A9 9 0 0 1 9.8 3.2 9 9 0 1 0 20.8 14.2Z"/>
+                            </svg>
+                        </button>
+                    {{ end }}
+                </div>
+            </header>
+            <main id="main">
+                {{ block "main" . }}{{ end }}
+            </main>
+            <footer class="footer">
+                <span>© {{ now.Year }} {{ site.Params.name | default site.Title }}</span>
+                {{ if site.Params.showThemeCredit }}
+                    <span><a href="https://gohugo.io/">Hugo</a> · <a href="https://github.com/livehass/Folioleaf">Folioleaf</a></span>
+                {{ end }}
+            </footer>
+        </div>
+    </body>
+</html>
